@@ -1,0 +1,3002 @@
+[
+  {
+    "timestamp": "2026-04-29T20:01:01.477807",
+    "type": "power_restart_requested",
+    "details": "Restart requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T20:07:22.083965",
+    "type": "power_restart_requested",
+    "details": "Restart requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T20:09:56.453254",
+    "type": "client_deleted",
+    "details": "Client deleted: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T20:52:59.385573",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:52:59.406916",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:10.963681",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:10.986667",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:14.633920",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:14.661905",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:31.699702",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:53:31.722688",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T20:59:34.679594",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T20:59:57.964035",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:00:32.504025",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:04:34.518948",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:04:47.104278",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:04:57.060378",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:05:05.877275",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:05:05.905258",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:25.949931",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:25.978931",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:47.949610",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:07:50.785610",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:50.818491",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:57.903464",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:07:57.937568",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:11:55.562487",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:11:55.599911",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:12:12.509062",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:12:30.850515",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:12:35.256975",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:13:30.678708",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:30.707314",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:39.637136",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:39.665120",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:43.319344",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:44.710365",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:13:52.100365",
+    "type": "client_online",
+    "details": "Client came online: DESKTOP-ADD8QLS_0E877ECC",
+    "client_id": "DESKTOP-ADD8QLS_0E877ECC"
+  },
+  {
+    "timestamp": "2026-04-29T21:14:20.652970",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:15:23.314900",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:15:34.271883",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:15:40.575978",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:00.920710",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:03.834096",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:03.984194",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:04.150318",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:04.328518",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:04.501912",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:04.673394",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:04.842763",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:05.038832",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:05.208300",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:05.371517",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:17:05.541790",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:20:07.245765",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:20:07.272749",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:21:19.167511",
+    "type": "media_uploaded",
+    "details": "Media uploaded: test.gif",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:21:29.409786",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:21:45.202630",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:21:46.498027",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:07.958122",
+    "type": "client_registered",
+    "details": "New client registered: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:25:07.983118",
+    "type": "client_online",
+    "details": "Client came online: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:25:29.972483",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:29.997980",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:39.549265",
+    "type": "client_deleted",
+    "details": "Client deleted: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:25:41.081729",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:41.143216",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:41.798232",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:41.861210",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:42.402597",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:42.456605",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:42.994513",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:43.053491",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:25:48.362638",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:26:13.628603",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:28:04.254600",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:28:39.610055",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:28:39.644222",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:28:46.687970",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:28:46.708957",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:30:12.138715",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:30:12.156694",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:30:48.601281",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:30:53.761385",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:30:53.779079",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:47:21.838279",
+    "type": "client_registered",
+    "details": "New client registered: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:47:21.855269",
+    "type": "client_online",
+    "details": "Client came online: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:50:33.691780",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:50:33.721582",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:50:50.527526",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:50:50.602576",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:51:05.816172",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:51:05.849178",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:52:38.433244",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:52:45.929723",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:52:53.017378",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:52:57.787506",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:53:05.167245",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T21:53:52.712124",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:53:52.766620",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:53:55.148871",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:53:55.211342",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:28.231115",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:28.263667",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:29.510821",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:29.539313",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:44.246998",
+    "type": "client_registered",
+    "details": "New client registered: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:55:44.260510",
+    "type": "client_online",
+    "details": "Client came online: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T21:55:47.683639",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:47.714216",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:56.918949",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:55:56.977003",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:58:43.127202",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:58:43.156202",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T21:59:53.764568",
+    "type": "power_group_updated",
+    "details": "Power group updated: Test",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:00:02.939917",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:00:02.968265",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:01:09.509399",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:02:40.680647",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:03:07.690622",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:03:07.717930",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:06:12.730410",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:06:12.757392",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:06:38.409198",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:06:54.482958",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:06:54.510993",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:02.291856",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:02.322946",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:19.869890",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:19.903253",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:26.294997",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:26.319982",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:36.803404",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:07:36.828650",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:07:43.370736",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:07:43.425857",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:07:49.916300",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:49.947270",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:07:52.929971",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:07:52.956724",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:08:01.606105",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:08:03.905191",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:08:18.776878",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:08:18.804849",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:09:26.249949",
+    "type": "media_uploaded",
+    "details": "Media uploaded: Feueralarm2.gif",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:09:34.517094",
+    "type": "media_uploaded",
+    "details": "Media uploaded: Alarm.gif",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:09:46.759004",
+    "type": "emergency_config_saved",
+    "details": "Emergency media configured",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:09:53.518313",
+    "type": "emergency_activated",
+    "details": "Emergency display activated for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:10:55.664230",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:11:31.991283",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:11:32.050840",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:16:25.316211",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:16:25.337230",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:16:54.563931",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:16:54.600229",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:17:03.958210",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:06.031110",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:17:06.653687",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:17:22.226601",
+    "type": "client_registered",
+    "details": "New client registered: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:22.247589",
+    "type": "client_online",
+    "details": "Client came online: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:31.180592",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:32.191375",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:32.771354",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:17:33.345067",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:19:05.909633",
+    "type": "client_deleted",
+    "details": "Client deleted: FS-Pool-LP63_20046484",
+    "client_id": "FS-Pool-LP63_20046484"
+  },
+  {
+    "timestamp": "2026-04-29T22:19:07.061781",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:19:07.104952",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:21:28.003429",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:21:28.032685",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:22:05.556988",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:22:05.583532",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:22:17.997786",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:22:18.027252",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:22:27.289101",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:22:27.314080",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:23:18.824656",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:23:18.850736",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:24:34.283230",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:24:34.342580",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:26:39.708286",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:26:39.743206",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:26:42.177849",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:26:42.213872",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:27:18.846551",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-04-29T22:27:27.024523",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-04-29T22:27:27.061013",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:27:12.535525",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:27:12.559511",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:27:12.620234",
+    "type": "client_online",
+    "details": "Client came online: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:35:22.966663",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:35:22.983638",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:39:01.349837",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:39:01.369824",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:41:22.245288",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:41:39.122003",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:45:39.320291",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:45:39.347275",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:45:43.141208",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:45:55.437947",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:46:12.018796",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:46:12.045762",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:46:13.930028",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:46:13.955196",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:48:52.597188",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:48:52.622173",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:48:55.902048",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:48:55.933029",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:49:09.988461",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:49:10.003453",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested after config update for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:49:10.027441",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:49:16.756088",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:49:22.542102",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:49:25.376266",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:50:04.137102",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:50:04.169083",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:51:57.380349",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:51:57.410316",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:52:38.805133",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:52:38.848155",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T16:53:20.476600",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:53:48.446868",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T16:54:11.717988",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:04:11.870509",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:04:11.901492",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:04:15.203899",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:04:39.170710",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:31.323070",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:05:31.352560",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:05:35.209579",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:53.187264",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:55.369739",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:55.715635",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:55.893103",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:05:56.067198",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:06:00.371807",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:00.404788",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:01.478942",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:01.529912",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:02.103813",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:02.164108",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:02.627019",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:02.686375",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:03.256947",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:03.335413",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:06:06.029933",
+    "type": "screenshot_requested",
+    "details": "Screenshot requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:06:12.701361",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:06:13.536456",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:07:04.266661",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:07:04.310192",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:07:12.327570",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:07:32.356108",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:11:50.863331",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:50.967273",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:52.744743",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:52.790718",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:56.336249",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:56.412206",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:11:58.755913",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:12:18.774724",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:12:24.377326",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:12:24.434570",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:12:25.259503",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:12:25.322974",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:12:45.365052",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:14:19.876715",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:19.965683",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.022949",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.105901",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.711713",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.758880",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.933889",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:21.991856",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:22.269054",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:22.317536",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:22.532148",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:22.575643",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:14:42.606955",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:17:39.818904",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:17:39.878784",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:17:41.326446",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:17:41.380925",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:17:46.376504",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:18:06.402768",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:18:09.314916",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:18:09.370455",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:18:29.396452",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:20:53.795428",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:54.700500",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:55.413295",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:55.712007",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:55.877944",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:56.081836",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:56.405973",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:56.599019",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:56.792090",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:56.983334",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:57.198404",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:57.350058",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:57.879637",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:58.365183",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:58.708050",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:58.915980",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:59.113545",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:59.315088",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:59.503801",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:59.685824",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:20:59.907868",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:00.097060",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:00.303233",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:00.507176",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:00.764863",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:00.973020",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:01.492052",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:01.701680",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:02.159297",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:11.899098",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:12.939196",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:14.671621",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:23.079328",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:23.852875",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:24.120959",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:24.547112",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:24.704200",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:25.342442",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:25.561582",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:25.767277",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:26.141140",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:26.375858",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:26.712974",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:26.949148",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:27.331380",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:27.498942",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:27.730052",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:27.929762",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:28.161162",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:28.317489",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:28.548026",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:31.470809",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:21:51.505110",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:21:53.853495",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:54.503478",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:54.735146",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:55.069525",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:55.307319",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:55.431090",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:21:55.586197",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:01.900859",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:01.958335",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:03.569647",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:03.713580",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.071024",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.117997",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.317582",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.375967",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.552597",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.601835",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.887416",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:04.921396",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:05.076414",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:05.128385",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:05.319344",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:05.371340",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:08.227163",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:23:28.277130",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:23:32.443266",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:32.502247",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:23:52.546458",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:25:21.760338",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:21.801314",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.484353",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.520333",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.767244",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.792227",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.911636",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:22.940901",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:23.300193",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:23.411635",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:24.368645",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:24.421466",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:25.294709",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:25.324693",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:25.811766",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:25.883234",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:28.656661",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:25:48.694429",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:25:50.762688",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:50.793671",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:51.599384",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:51.652354",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:52.104458",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:52.161426",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:52.605441",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:52.659409",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.121178",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.171148",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.614719",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.673194",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.874210",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:53.921691",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:54.367283",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:25:54.422252",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:26:14.472407",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:28:10.607371",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:10.645356",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:11.372407",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:11.421379",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.068508",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.116989",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.528011",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.567983",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.936552",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:12.995518",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:13.402557",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:13.428543",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:14.010756",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:14.035525",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:14.175422",
+    "type": "heartbeats_requested",
+    "details": "Heartbeats requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:14.224409",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:28:34.261826",
+    "type": "heartbeat_unreachable",
+    "details": "No heartbeat response within 20 seconds for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:30:25.802996",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:26.367188",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:26.707539",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:26.875880",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:27.050193",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:27.284826",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:27.544082",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:27.744088",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:27.864775",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:28.086382",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:28.247502",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:28.607061",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:28.852545",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:29.157151",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:30:35.093394",
+    "type": "heartbeat_requested",
+    "details": "Heartbeat requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:30:42.845641",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:31:09.719256",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:31:13.262612",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:31:29.299881",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:38:37.419713",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:38:41.789813",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:40:04.119913",
+    "type": "screenshots_requested",
+    "details": "Screenshots requested for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:40:07.655890",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:40:27.030788",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:09.338944",
+    "type": "power_hibernate_requested",
+    "details": "Hibernate requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.044259",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.195709",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.365083",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.530667",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.697443",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:21.901028",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:43:35.811204",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:45:12.400800",
+    "type": "config_changed",
+    "details": "Display config updated for FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:26.004418",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:32.908775",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:46.820764",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:51.140519",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:54.381333",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:55.664780",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:56.716463",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:48:59.771690",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:49:23.044745",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:50:08.205488",
+    "type": "emergency_activated",
+    "details": "Emergency display activated for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:50:16.105216",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:50:21.034765",
+    "type": "emergency_activated",
+    "details": "Emergency display activated for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:50:23.199106",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:50:35.785327",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:52:38.948145",
+    "type": "group_power_hibernate",
+    "details": "Power action hibernate requested for group: group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:52:56.454247",
+    "type": "group_power_wake",
+    "details": "Power action wake requested for group: group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:53:31.069580",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:53:42.661037",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:54:45.901152",
+    "type": "power_group_updated",
+    "details": "Power group updated: Test",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:55:22.137040",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:56:04.448526",
+    "type": "power_group_schedule_hibernate",
+    "details": "Scheduled power group hibernate sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T17:56:47.720710",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:56:58.898757",
+    "type": "link_added",
+    "details": "Link added: Schulmanager",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:57:31.659340",
+    "type": "power_group_created",
+    "details": "Power group created: ANzeige Monitore",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:57:38.021561",
+    "type": "power_group_updated",
+    "details": "Power group updated: Anzeige Monitore",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T17:58:04.530132",
+    "type": "power_group_schedule_wake",
+    "details": "Scheduled power group wake sent for client: FS-Pool-LP63_44B71458: Magic Packet an 2C:D4:44:B7:14:58 gesendet",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T18:00:04.590312",
+    "type": "power_group_schedule_restart",
+    "details": "Scheduled power group restart sent for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T18:01:00.364315",
+    "type": "power_group_updated",
+    "details": "Power group updated: Anzeige Monitore",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:02:10.929695",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: FS-Pool-LP63_44B71458",
+    "client_id": "FS-Pool-LP63_44B71458"
+  },
+  {
+    "timestamp": "2026-05-03T18:11:58.199526",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:12:43.319283",
+    "type": "client_registered",
+    "details": "New client registered: DESKTOP-ADD8QLS_0E877ECC",
+    "client_id": "DESKTOP-ADD8QLS_0E877ECC"
+  },
+  {
+    "timestamp": "2026-05-03T18:12:43.335275",
+    "type": "client_online",
+    "details": "Client came online: DESKTOP-ADD8QLS_0E877ECC",
+    "client_id": "DESKTOP-ADD8QLS_0E877ECC"
+  },
+  {
+    "timestamp": "2026-05-03T18:13:02.529427",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:21:52.720236",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:22:07.684773",
+    "type": "group_config_changed",
+    "details": "Display config updated for group group_1",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:22:16.614959",
+    "type": "link_deleted",
+    "details": "Link deleted: Test",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:22:48.487099",
+    "type": "emergency_activated",
+    "details": "Emergency display activated for all clients",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:22:51.517929",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: DESKTOP-ADD8QLS_0E877ECC",
+    "client_id": "DESKTOP-ADD8QLS_0E877ECC"
+  },
+  {
+    "timestamp": "2026-05-03T18:23:06.987162",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:23:08.543564",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: DESKTOP-ADD8QLS_0E877ECC",
+    "client_id": "DESKTOP-ADD8QLS_0E877ECC"
+  },
+  {
+    "timestamp": "2026-05-03T18:23:18.381856",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:23:19.838247",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-03T18:23:20.386650",
+    "type": "emergency_deactivated",
+    "details": "Emergency display deactivated",
+    "client_id": null
+  },
+  {
+    "timestamp": "2026-05-04T11:20:00.990460",
+    "type": "client_registered",
+    "details": "New client registered: Surf-B1-Meister_D34C524B",
+    "client_id": "Surf-B1-Meister_D34C524B"
+  },
+  {
+    "timestamp": "2026-05-04T11:20:01.053145",
+    "type": "client_online",
+    "details": "Client came online: Surf-B1-Meister_D34C524B",
+    "client_id": "Surf-B1-Meister_D34C524B"
+  },
+  {
+    "timestamp": "2026-05-04T11:20:01.088830",
+    "type": "client_secrets_rotated",
+    "details": "Client secrets created for: Surf-B1-Meister_D34C524B",
+    "client_id": "Surf-B1-Meister_D34C524B"
+  },
+  {
+    "timestamp": "2026-05-04T11:22:21.990804",
+    "type": "display_fullscreen_requested",
+    "details": "Chrome fullscreen requested for client: Surf-B1-Meister_D34C524B",
+    "client_id": "Surf-B1-Meister_D34C524B"
+  },
+  {
+    "timestamp": "2026-05-04T11:23:06.278292",
+    "type": "power_wake_requested",
+    "details": "Wake-on-LAN sent for client: Surf-B1-Meister_D34C524B",
+    "client_id": "Surf-B1-Meister_D34C524B"
+  }
+]

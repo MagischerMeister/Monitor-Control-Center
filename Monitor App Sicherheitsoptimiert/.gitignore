@@ -1,0 +1,10 @@
+server/data/session_secret.txt
+server/data/client_api_token.txt
+server/data/metadata_key.txt
+Client/client_api_token.txt
+Client/metadata_key.txt
+Client/assigned_client_token.txt
+Client/assigned_display_token.txt
+Client/server_url.txt
+server/static/screenshots/*.png
+server/static/uploads/*

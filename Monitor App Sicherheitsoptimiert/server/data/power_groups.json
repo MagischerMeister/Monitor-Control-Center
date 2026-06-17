@@ -1,0 +1,47 @@
+{
+  "power_group_1777484666134": {
+    "id": "power_group_1777484666134",
+    "name": "Test",
+    "client_ids": [
+      "FS-Pool-LP63_44B71458"
+    ],
+    "schedule": {
+      "enabled": true,
+      "hibernate_time": "17:56",
+      "restart_time": "18:00",
+      "wake_time": "17:58",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "last_hibernate_run": "2026-05-03",
+      "last_restart_run": "2026-05-03",
+      "last_wake_run": "2026-05-03"
+    }
+  },
+  "power_group_1777823851648": {
+    "id": "power_group_1777823851648",
+    "name": "Anzeige Monitore",
+    "client_ids": [],
+    "schedule": {
+      "enabled": true,
+      "hibernate_time": "17:00",
+      "restart_time": "13:10",
+      "wake_time": "07:15",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "last_hibernate_run": null,
+      "last_restart_run": null,
+      "last_wake_run": null
+    }
+  }
+}

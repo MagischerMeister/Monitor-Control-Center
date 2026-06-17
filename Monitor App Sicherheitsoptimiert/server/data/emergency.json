@@ -1,0 +1,14 @@
+{
+  "media_url": "/static/uploads/20260429_220934_Alarm.gif",
+  "display_config": {
+    "type": "media",
+    "content": "/static/uploads/20260429_220934_Alarm.gif",
+    "refresh_interval": 60,
+    "auto_refresh": false,
+    "render_mode": "wrapper",
+    "emergency": true
+  },
+  "active": false,
+  "activated_at": "2026-05-03T18:22:48.484102",
+  "deactivated_at": "2026-05-03T18:23:20.368659"
+}

@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmelden | Pentagon Monitore</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <form class="auth-card" method="post" autocomplete="on">
+            <div class="auth-header">
+                <h1>Pentagon Monitore</h1>
+                <p>Bitte anmelden, um die Verwaltung zu öffnen.</p>
+            </div>
+
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="username">Benutzername</label>
+                <input class="form-input" id="username" name="username" type="text" autocomplete="username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Passwort</label>
+                <div class="password-field">
+                    <input class="form-input" id="password" name="password" type="password" autocomplete="current-password" required>
+                    <button class="password-toggle" type="button" onclick="togglePasswordVisibility()" aria-label="Passwort anzeigen">Anzeigen</button>
+                </div>
+            </div>
+
+            <label class="remember-row">
+                <input type="checkbox" name="remember">
+                <span>Angemeldet bleiben</span>
+            </label>
+
+            <button class="btn btn-primary auth-submit" type="submit">Anmelden</button>
+        </form>
+    </main>
+    <script>
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password');
+            const button = document.querySelector('.password-toggle');
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            button.textContent = isHidden ? 'Verbergen' : 'Anzeigen';
+            button.setAttribute('aria-label', isHidden ? 'Passwort verbergen' : 'Passwort anzeigen');
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+{
+  "group_1": {
+    "id": "group_1",
+    "name": "Schule",
+    "created": "2026-04-29T12:15:32.219813",
+    "display_config": {
+      "type": "url",
+      "content": "https://login.schulmanager-online.de/screen/EzPRUvXwA62goi",
+      "refresh_interval": 5,
+      "auto_refresh": false,
+      "render_mode": "direct"
+    },
+    "client_ids": [
+      "DESKTOP-ADD8QLS_0E877ECC",
+      "FS-Pool-LP63_44B71458"
+    ]
+  }
+}

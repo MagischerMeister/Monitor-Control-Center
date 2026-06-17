@@ -1,0 +1,989 @@
+// Global state
+let clients = {};
+let groups = {};
+let media = [];
+let links = [];
+let currentClientId = null;
+let currentGroupId = null;
+let socket = null;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initWebSocket();
+    loadAllData();
+    
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+        loadClients();
+    }, 30000);
+});
+
+// Theme Management
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon();
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon();
+}
+
+function updateThemeIcon() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    const icon = document.querySelector('.theme-icon');
+    icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+// WebSocket
+function initWebSocket() {
+    socket = io();
+    
+    socket.on('connect', () => {
+        console.log('WebSocket connected');
+    });
+    
+    socket.on('config_update', (data) => {
+        console.log('Config update notification:', data);
+        loadClients();
+    });
+}
+
+// Tab Navigation
+function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Remove active from all buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabName).classList.add('active');
+    event.target.classList.add('active');
+    
+    // Load data for specific tabs
+    if (tabName === 'groups') {
+        loadGroups();
+    } else if (tabName === 'media') {
+        loadMedia();
+    } else if (tabName === 'links') {
+        loadLinks();
+    } else if (tabName === 'activity') {
+        loadActivity();
+    }
+}
+
+// Load All Data
+function loadAllData() {
+    loadClients();
+    loadGroups();
+    loadMedia();
+    loadLinks();
+}
+
+// Clients Management
+async function loadClients() {
+    try {
+        const response = await fetch('/api/clients');
+        clients = await response.json();
+        renderClients();
+    } catch (error) {
+        console.error('Error loading clients:', error);
+        showNotification('Fehler beim Laden der Clients', 'error');
+    }
+}
+
+function renderClients() {
+    const grid = document.getElementById('clients-grid');
+    
+    if (Object.keys(clients).length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">🖥️</div>
+                <h3>Keine Clients verbunden</h3>
+                <p>Starten Sie einen Client, um zu beginnen</p>
+            </div>
+        `;
+        return;
+    }
+    
+    grid.innerHTML = Object.values(clients).map(client => {
+        const isOnline = isClientOnline(client.last_seen);
+        const screenshotFile = client.screenshot_file || client.id.replace(/[<>:"/\\|?*]/g, '_');
+        const screenshotUrl = `/static/screenshots/${screenshotFile}.png?t=${new Date().getTime()}`;
+        const groupInfo = client.group_id ? groups[client.group_id] : null;
+        const displayUrl = `${window.location.origin}/display/${encodeURIComponent(client.id)}`;
+        
+        return `
+            <div class="client-card ${isOnline ? '' : 'offline'}">
+                <div class="client-header">
+                    <div class="client-info">
+                        <h3>${client.hostname}</h3>
+                        <div class="client-id">${client.id}</div>
+                    </div>
+                    <div class="client-status ${isOnline ? 'status-online' : 'status-offline'}">
+                        <span class="status-indicator"></span>
+                        ${isOnline ? 'Online' : 'Offline'}
+                    </div>
+                </div>
+                
+                <div class="client-screenshot" onclick="showScreenshot('${screenshotFile}', '${client.hostname}')">
+                    <img src="${screenshotUrl}" 
+                         alt="Screenshot" 
+                         onerror="this.src='/static/placeholder.png'">
+                    <div class="screenshot-overlay">
+                        ${formatDate(client.last_screenshot || client.last_seen)}
+                    </div>
+                </div>
+                
+                <div class="client-details">
+                    <div class="detail-item">
+                        <div class="detail-label">IP-Adresse</div>
+                        <div class="detail-value">${client.ip || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Letzter Kontakt</div>
+                        <div class="detail-value">${formatDate(client.last_seen)}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">AnyDesk ID</div>
+                        <div class="detail-value">${client.anydesk_id || 'Nicht gesetzt'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Gruppe</div>
+                        <div class="detail-value">${groupInfo ? groupInfo.name : 'Keine'}</div>
+                    </div>
+                </div>
+                
+                <div class="client-details" style="margin-top: 10px; grid-template-columns: 1fr;">
+                    <div class="detail-item">
+                        <div class="detail-label">🌐 Anzeige-URL</div>
+                        <div class="detail-value" style="font-size: 11px; word-break: break-all; font-family: monospace;">
+                            ${displayUrl}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="client-actions">
+                    <button class="btn btn-small btn-primary" onclick="showConfigModal('${client.id}')">
+                        ⚙️ Konfigurieren
+                    </button>
+                    ${client.anydesk_id ? `
+                        <button class="btn btn-small btn-success" onclick="connectAnyDesk('${client.anydesk_id}')">
+                            🔗 Verbinden
+                        </button>
+                    ` : ''}
+                    <button class="btn btn-small btn-secondary" onclick="openClientDisplay('${client.id}')">
+                        🖥️ Anzeige
+                    </button>
+                    <button class="btn btn-small btn-secondary" onclick="refreshScreenshot('${client.id}')">
+                        🔄 Screenshot
+                    </button>
+                    <button class="btn btn-small btn-danger" onclick="deleteClient('${client.id}')">
+                        🗑️ Löschen
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function isClientOnline(lastSeen) {
+    if (!lastSeen) return false;
+    const now = new Date();
+    const last = new Date(lastSeen);
+    const diffMinutes = (now - last) / 1000 / 60;
+    return diffMinutes < 5; // Consider online if seen in last 5 minutes
+}
+
+function formatDate(dateString) {
+    if (!dateString) return 'Nie';
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    
+    if (diffMins < 1) return 'Gerade eben';
+    if (diffMins < 60) return `vor ${diffMins} Min.`;
+    
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 24) return `vor ${diffHours} Std.`;
+    
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays < 7) return `vor ${diffDays} Tag(en)`;
+    
+    return date.toLocaleDateString('de-DE') + ' ' + date.toLocaleTimeString('de-DE');
+}
+
+async function refreshScreenshot(clientId) {
+    showNotification('Screenshot wird aktualisiert...', 'info');
+    // The client will send a new screenshot on next heartbeat
+    // Force reload after a short delay
+    setTimeout(() => {
+        loadClients();
+        showNotification('Screenshot aktualisiert', 'success');
+    }, 2000);
+}
+
+function showScreenshot(screenshotFile, hostname) {
+    const modal = document.getElementById('screenshot-modal');
+    const img = document.getElementById('screenshot-image');
+    const title = document.getElementById('screenshot-title');
+    
+    title.textContent = `Screenshot - ${hostname}`;
+    img.src = `/static/screenshots/${screenshotFile}.png?t=${new Date().getTime()}`;
+    
+    showModal(modal);
+}
+
+function connectAnyDesk(anydeskId) {
+    // Try to open AnyDesk protocol
+    window.location.href = `anydesk:${anydeskId}`;
+    showNotification(`Verbinde mit AnyDesk ID: ${anydeskId}`, 'info');
+}
+
+async function deleteClient(clientId) {
+    if (!confirm('Client wirklich löschen?')) return;
+    
+    try {
+        const response = await fetch(`/api/client/${clientId}/delete`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            showNotification('Client gelöscht', 'success');
+            loadClients();
+        } else {
+            showNotification('Fehler beim Löschen', 'error');
+        }
+    } catch (error) {
+        console.error('Error deleting client:', error);
+        showNotification('Fehler beim Löschen', 'error');
+    }
+}
+
+async function refreshAll() {
+    showNotification('Aktualisiere alle Daten...', 'info');
+    await loadAllData();
+    showNotification('Daten aktualisiert', 'success');
+}
+
+// Client Config Modal
+async function showConfigModal(clientId) {
+    currentClientId = clientId;
+    const client = clients[clientId];
+    
+    if (!client) return;
+    
+    const modal = document.getElementById('config-modal');
+    document.getElementById('config-title').textContent = `${client.hostname} konfigurieren`;
+    document.getElementById('config-anydesk').value = client.anydesk_id || '';
+    
+    const config = client.display_config || { type: 'url', content: '', refresh_interval: 60, auto_refresh: true };
+    document.getElementById('config-type').value = config.type;
+    document.getElementById('config-url').value = config.type === 'url' ? config.content : '';
+    document.getElementById('config-refresh').value = config.refresh_interval || 60;
+    document.getElementById('config-auto-refresh').checked = config.auto_refresh !== false;
+    
+    // Set display URL
+    const displayUrl = `${window.location.origin}/display/${encodeURIComponent(clientId)}`;
+    document.getElementById('display-url-show').value = displayUrl;
+    
+    // Load links and media for selection
+    await loadLinksForSelect('config-link-select');
+    await loadMediaForSelect('config-media-select');
+    
+    updateConfigType();
+    showModal(modal);
+}
+
+function openClientDisplay(clientId) {
+    const displayUrl = `${window.location.origin}/display/${encodeURIComponent(clientId)}`;
+    window.open(displayUrl, '_blank');
+}
+
+function copyDisplayURL() {
+    const input = document.getElementById('display-url-show');
+    input.select();
+    document.execCommand('copy');
+    showNotification('Display-URL kopiert!', 'success');
+}
+
+function openDisplayURL() {
+    const url = document.getElementById('display-url-show').value;
+    window.open(url, '_blank');
+}
+
+function updateConfigType() {
+    const type = document.getElementById('config-type').value;
+    document.getElementById('config-url-section').style.display = type === 'url' ? 'block' : 'none';
+    document.getElementById('config-media-section').style.display = type === 'media' ? 'block' : 'none';
+}
+
+function selectLink() {
+    const select = document.getElementById('config-link-select');
+    const url = select.value;
+    if (url) {
+        document.getElementById('config-url').value = url;
+    }
+}
+
+function selectMedia() {
+    const select = document.getElementById('config-media-select');
+    const url = select.value;
+    if (url) {
+        document.getElementById('media-preview').innerHTML = `
+            <img src="${url}" style="max-width: 100%; max-height: 200px; border-radius: 8px;">
+        `;
+    }
+}
+
+async function saveClientConfig() {
+    const type = document.getElementById('config-type').value;
+    let content = '';
+    
+    if (type === 'url') {
+        content = document.getElementById('config-url').value;
+    } else if (type === 'media') {
+        content = document.getElementById('config-media-select').value;
+    }
+    
+    const config = {
+        type: type,
+        content: content,
+        refresh_interval: parseInt(document.getElementById('config-refresh').value),
+        auto_refresh: document.getElementById('config-auto-refresh').checked
+    };
+    
+    const anydeskId = document.getElementById('config-anydesk').value;
+    
+    try {
+        const response = await fetch(`/api/client/${currentClientId}/update`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                anydesk_id: anydeskId,
+                display_config: config
+            })
+        });
+        
+        if (response.ok) {
+            showNotification('Konfiguration gespeichert', 'success');
+            closeModal();
+            loadClients();
+        } else {
+            showNotification('Fehler beim Speichern', 'error');
+        }
+    } catch (error) {
+        console.error('Error saving config:', error);
+        showNotification('Fehler beim Speichern', 'error');
+    }
+}
+
+// Groups Management
+async function loadGroups() {
+    try {
+        const response = await fetch('/api/groups');
+        groups = await response.json();
+        renderGroups();
+    } catch (error) {
+        console.error('Error loading groups:', error);
+    }
+}
+
+function renderGroups() {
+    const container = document.getElementById('groups-list');
+    
+    if (Object.keys(groups).length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">👥</div>
+                <h3>Keine Gruppen vorhanden</h3>
+                <p>Erstellen Sie eine Gruppe, um mehrere Clients gemeinsam zu verwalten</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = Object.values(groups).map(group => {
+        const memberClients = Object.values(clients).filter(c => c.group_id === group.id);
+        const config = group.display_config || {};
+        
+        return `
+            <div class="group-card">
+                <div class="group-header">
+                    <h3>${group.name}</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-small btn-primary" onclick="editGroup('${group.id}')">
+                            ✏️ Bearbeiten
+                        </button>
+                        <button class="btn btn-small btn-danger" onclick="deleteGroup('${group.id}')">
+                            🗑️ Löschen
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="group-members">
+                    <strong style="color: var(--text-secondary); font-size: 14px; width: 100%;">
+                        Mitglieder (${memberClients.length}):
+                    </strong>
+                    ${memberClients.length > 0 ? memberClients.map(c => `
+                        <span class="member-badge">${c.hostname}</span>
+                    `).join('') : '<span class="member-badge">Keine Mitglieder</span>'}
+                </div>
+                
+                <div class="group-config">
+                    <div class="config-label">Anzeige-Konfiguration:</div>
+                    <div class="config-value">
+                        Typ: ${config.type === 'url' ? '🌐 URL' : '🎬 Medien'}<br>
+                        ${config.content ? `Inhalt: ${config.content.substring(0, 50)}...` : 'Nicht konfiguriert'}<br>
+                        Aktualisierung: alle ${config.refresh_interval || 60} Sekunden
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function showCreateGroupModal() {
+    const modal = document.getElementById('create-group-modal');
+    
+    // Load clients for selection
+    const clientsList = document.getElementById('group-clients-list');
+    clientsList.innerHTML = Object.values(clients).map(client => `
+        <div class="checkbox-item">
+            <input type="checkbox" id="client-${client.id}" value="${client.id}">
+            <label for="client-${client.id}">${client.hostname} (${client.id})</label>
+        </div>
+    `).join('');
+    
+    // Load links and media
+    await loadLinksForSelect('group-link-select');
+    await loadMediaForSelect('group-media-select');
+    
+    // Reset form
+    document.getElementById('group-name').value = '';
+    document.getElementById('group-config-type').value = 'url';
+    document.getElementById('group-url').value = '';
+    document.getElementById('group-refresh').value = '60';
+    updateGroupConfigType();
+    
+    showModal(modal);
+}
+
+function updateGroupConfigType() {
+    const type = document.getElementById('group-config-type').value;
+    document.getElementById('group-url-section').style.display = type === 'url' ? 'block' : 'none';
+    document.getElementById('group-media-section').style.display = type === 'media' ? 'block' : 'none';
+}
+
+function selectGroupLink() {
+    const select = document.getElementById('group-link-select');
+    const url = select.value;
+    if (url) {
+        document.getElementById('group-url').value = url;
+    }
+}
+
+async function createGroup() {
+    const name = document.getElementById('group-name').value.trim();
+    if (!name) {
+        showNotification('Bitte geben Sie einen Gruppennamen ein', 'error');
+        return;
+    }
+    
+    const selectedClients = Array.from(document.querySelectorAll('#group-clients-list input:checked'))
+        .map(input => input.value);
+    
+    const type = document.getElementById('group-config-type').value;
+    let content = '';
+    
+    if (type === 'url') {
+        content = document.getElementById('group-url').value;
+    } else if (type === 'media') {
+        content = document.getElementById('group-media-select').value;
+    }
+    
+    const displayConfig = {
+        type: type,
+        content: content,
+        refresh_interval: parseInt(document.getElementById('group-refresh').value),
+        auto_refresh: document.getElementById('group-auto-refresh').checked
+    };
+    
+    try {
+        const response = await fetch('/api/groups', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: name,
+                client_ids: selectedClients,
+                display_config: displayConfig
+            })
+        });
+        
+        if (response.ok) {
+            showNotification('Gruppe erstellt', 'success');
+            closeModal();
+            loadGroups();
+            loadClients();
+        } else {
+            showNotification('Fehler beim Erstellen der Gruppe', 'error');
+        }
+    } catch (error) {
+        console.error('Error creating group:', error);
+        showNotification('Fehler beim Erstellen der Gruppe', 'error');
+    }
+}
+
+async function deleteGroup(groupId) {
+    if (!confirm('Gruppe wirklich löschen?')) return;
+    
+    try {
+        const response = await fetch(`/api/groups/${groupId}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            showNotification('Gruppe gelöscht', 'success');
+            loadGroups();
+            loadClients();
+        } else {
+            showNotification('Fehler beim Löschen', 'error');
+        }
+    } catch (error) {
+        console.error('Error deleting group:', error);
+        showNotification('Fehler beim Löschen', 'error');
+    }
+}
+
+// Media Library
+async function loadMedia() {
+    try {
+        const response = await fetch('/api/media');
+        media = await response.json();
+        renderMedia();
+    } catch (error) {
+        console.error('Error loading media:', error);
+    }
+}
+
+function renderMedia() {
+    const grid = document.getElementById('media-grid');
+    
+    if (media.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">🎬</div>
+                <h3>Keine Medien vorhanden</h3>
+                <p>Laden Sie Bilder, Videos oder PDFs hoch</p>
+            </div>
+        `;
+        return;
+    }
+    
+    grid.innerHTML = media.map(item => {
+        const isVideo = item.type && item.type.startsWith('video/');
+        const isImage = item.type && item.type.startsWith('image/');
+        const isPDF = item.type && item.type.includes('pdf');
+        
+        let previewContent = '';
+        if (isImage) {
+            previewContent = `<img src="${item.url}" alt="${item.filename}">`;
+        } else if (isVideo) {
+            previewContent = `<video src="${item.url}" muted></video>`;
+        } else if (isPDF) {
+            previewContent = `<div class="media-icon">📄</div>`;
+        } else {
+            previewContent = `<div class="media-icon">📁</div>`;
+        }
+        
+        return `
+            <div class="media-item">
+                <div class="media-preview">
+                    ${previewContent}
+                </div>
+                <div class="media-info">
+                    <div class="media-name" title="${item.filename}">${item.filename}</div>
+                    <div class="media-meta">${formatDate(item.uploaded)}</div>
+                </div>
+                <div class="media-actions">
+                    <button class="btn btn-small btn-primary" onclick="useMedia('${item.url}')">
+                        ✓ Verwenden
+                    </button>
+                    <button class="btn btn-small btn-danger" onclick="deleteMedia('${item.id}')">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function showUploadMediaModal() {
+    const modal = document.getElementById('upload-media-modal');
+    document.getElementById('upload-progress').style.display = 'none';
+    showModal(modal);
+}
+
+async function handleMediaUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    const progressDiv = document.getElementById('upload-progress');
+    const progressBar = document.getElementById('upload-progress-bar');
+    const statusText = document.getElementById('upload-status');
+    
+    progressDiv.style.display = 'block';
+    progressBar.style.width = '0%';
+    statusText.textContent = 'Hochladen...';
+    
+    try {
+        const xhr = new XMLHttpRequest();
+        
+        xhr.upload.addEventListener('progress', (e) => {
+            if (e.lengthComputable) {
+                const percent = (e.loaded / e.total) * 100;
+                progressBar.style.width = percent + '%';
+                statusText.textContent = `${Math.round(percent)}% hochgeladen`;
+            }
+        });
+        
+        xhr.addEventListener('load', () => {
+            if (xhr.status === 200) {
+                showNotification('Medien erfolgreich hochgeladen', 'success');
+                closeModal();
+                loadMedia();
+            } else {
+                showNotification('Fehler beim Hochladen', 'error');
+            }
+        });
+        
+        xhr.addEventListener('error', () => {
+            showNotification('Fehler beim Hochladen', 'error');
+        });
+        
+        xhr.open('POST', '/api/media/upload');
+        xhr.send(formData);
+        
+    } catch (error) {
+        console.error('Error uploading media:', error);
+        showNotification('Fehler beim Hochladen', 'error');
+    }
+}
+
+function useMedia(url) {
+    // This would typically open a modal to select where to use the media
+    showNotification(`Medien-URL: ${url} (zum Kopieren bereit)`, 'info');
+    navigator.clipboard.writeText(url);
+}
+
+async function deleteMedia(mediaId) {
+    if (!confirm('Medien wirklich löschen?')) return;
+    
+    try {
+        const response = await fetch(`/api/media/${mediaId}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            showNotification('Medien gelöscht', 'success');
+            loadMedia();
+        } else {
+            showNotification('Fehler beim Löschen', 'error');
+        }
+    } catch (error) {
+        console.error('Error deleting media:', error);
+        showNotification('Fehler beim Löschen', 'error');
+    }
+}
+
+async function loadMediaForSelect(selectId) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    
+    await loadMedia();
+    
+    select.innerHTML = '<option value="">-- Medien auswählen --</option>' +
+        media.map(item => `
+            <option value="${item.url}">${item.filename}</option>
+        `).join('');
+}
+
+// Links Library
+async function loadLinks() {
+    try {
+        const response = await fetch('/api/links');
+        links = await response.json();
+        renderLinks();
+    } catch (error) {
+        console.error('Error loading links:', error);
+    }
+}
+
+function renderLinks() {
+    const container = document.getElementById('links-list');
+    
+    if (links.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">🔗</div>
+                <h3>Keine Links vorhanden</h3>
+                <p>Fügen Sie häufig verwendete URLs hinzu</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = links.map(link => `
+        <div class="link-item">
+            <div class="link-info">
+                <div class="link-name">${link.name}</div>
+                <div class="link-url">${link.url}</div>
+            </div>
+            <div class="link-actions">
+                <button class="btn btn-small btn-primary" onclick="useLink('${link.url}')">
+                    ✓ Verwenden
+                </button>
+                <button class="btn btn-small btn-secondary" onclick="window.open('${link.url}', '_blank')">
+                    🔗 Öffnen
+                </button>
+                <button class="btn btn-small btn-danger" onclick="deleteLink('${link.id}')">
+                    🗑️
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function showAddLinkModal() {
+    const modal = document.getElementById('add-link-modal');
+    document.getElementById('link-name').value = '';
+    document.getElementById('link-url').value = '';
+    showModal(modal);
+}
+
+async function addLink() {
+    const name = document.getElementById('link-name').value.trim();
+    const url = document.getElementById('link-url').value.trim();
+    
+    if (!url) {
+        showNotification('Bitte geben Sie eine URL ein', 'error');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/links', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: name || url,
+                url: url
+            })
+        });
+        
+        if (response.ok) {
+            showNotification('Link hinzugefügt', 'success');
+            closeModal();
+            loadLinks();
+        } else {
+            showNotification('Fehler beim Hinzufügen', 'error');
+        }
+    } catch (error) {
+        console.error('Error adding link:', error);
+        showNotification('Fehler beim Hinzufügen', 'error');
+    }
+}
+
+function useLink(url) {
+    showNotification(`Link-URL: ${url} (zum Kopieren bereit)`, 'info');
+    navigator.clipboard.writeText(url);
+}
+
+async function deleteLink(linkId) {
+    if (!confirm('Link wirklich löschen?')) return;
+    
+    try {
+        const response = await fetch(`/api/links/${linkId}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            showNotification('Link gelöscht', 'success');
+            loadLinks();
+        } else {
+            showNotification('Fehler beim Löschen', 'error');
+        }
+    } catch (error) {
+        console.error('Error deleting link:', error);
+        showNotification('Fehler beim Löschen', 'error');
+    }
+}
+
+async function loadLinksForSelect(selectId) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    
+    await loadLinks();
+    
+    select.innerHTML = '<option value="">-- Link auswählen --</option>' +
+        links.map(link => `
+            <option value="${link.url}">${link.name}</option>
+        `).join('');
+}
+
+// Activity Timeline
+async function loadActivity() {
+    try {
+        const response = await fetch('/api/activity');
+        const activities = await response.json();
+        renderActivity(activities);
+    } catch (error) {
+        console.error('Error loading activity:', error);
+    }
+}
+
+function renderActivity(activities) {
+    const timeline = document.getElementById('activity-timeline');
+    
+    if (activities.length === 0) {
+        timeline.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">📈</div>
+                <h3>Keine Aktivitäten</h3>
+                <p>Aktivitäten werden hier angezeigt</p>
+            </div>
+        `;
+        return;
+    }
+    
+    timeline.innerHTML = activities.map(activity => {
+        const icon = getActivityIcon(activity.type);
+        
+        return `
+            <div class="activity-item">
+                <div class="activity-icon">${icon}</div>
+                <div class="activity-content">
+                    <div class="activity-type">${formatActivityType(activity.type)}</div>
+                    <div class="activity-details">${activity.details}</div>
+                    <div class="activity-time">${formatDate(activity.timestamp)}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function getActivityIcon(type) {
+    const icons = {
+        'client_registered': '🖥️',
+        'client_deleted': '🗑️',
+        'config_changed': '⚙️',
+        'group_created': '👥',
+        'group_deleted': '🗑️',
+        'group_config_changed': '⚙️',
+        'media_uploaded': '📤',
+        'media_deleted': '🗑️',
+        'link_added': '🔗',
+        'link_deleted': '🗑️',
+        'screenshot_updated': '📸'
+    };
+    return icons[type] || '📋';
+}
+
+function formatActivityType(type) {
+    const types = {
+        'client_registered': 'Client registriert',
+        'client_deleted': 'Client gelöscht',
+        'config_changed': 'Konfiguration geändert',
+        'group_created': 'Gruppe erstellt',
+        'group_deleted': 'Gruppe gelöscht',
+        'group_config_changed': 'Gruppenkonfiguration geändert',
+        'media_uploaded': 'Medien hochgeladen',
+        'media_deleted': 'Medien gelöscht',
+        'link_added': 'Link hinzugefügt',
+        'link_deleted': 'Link gelöscht',
+        'screenshot_updated': 'Screenshot aktualisiert'
+    };
+    return types[type] || type;
+}
+
+// Modal Management
+function showModal(modal) {
+    document.getElementById('modal-overlay').classList.add('active');
+    modal.classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('active');
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.remove('active');
+    });
+}
+
+// Notifications
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        padding: 16px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px var(--shadow-lg);
+        z-index: 10000;
+        animation: slideInRight 0.3s;
+        max-width: 400px;
+        border-left: 4px solid ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--accent)'};
+    `;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Add CSS for notifications
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);

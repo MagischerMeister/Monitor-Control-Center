@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnyDesk Verbindung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .anydesk-id {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .instructions {
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+        .download-link {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        .download-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .download-link a:hover {
+            text-decoration: underline;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🔗</div>
+        <h1>AnyDesk Verbindung</h1>
+        
+        <div class="anydesk-id">{{ anydesk_id }}</div>
+        
+        <div class="instructions">
+            <p><strong>So verbinden Sie sich:</strong></p>
+            <p>1. Öffnen Sie AnyDesk auf Ihrem Computer</p>
+            <p>2. Geben Sie die oben angezeigte ID ein</p>
+            <p>3. Klicken Sie auf "Verbinden"</p>
+        </div>
+
+        <div class="spinner" id="spinner"></div>
+        <div class="status-message" id="statusMessage"></div>
+        
+        <button class="btn" onclick="tryConnect()">
+            🚀 AnyDesk öffnen
+        </button>
+        
+        <button class="btn btn-secondary" onclick="window.close()">
+            ← Zurück
+        </button>
+        
+        <div class="download-link">
+            <p>AnyDesk noch nicht installiert?</p>
+            <a href="https://anydesk.com/de/downloads" target="_blank">
+                📥 AnyDesk herunterladen
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const anydeskId = "{{ anydesk_id }}".trim();
+
+        function tryConnect() {
+            const spinner = document.getElementById('spinner');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            spinner.style.display = 'block';
+            statusMessage.style.display = 'none';
+            
+            const cleanedId = anydeskId.replace(/\s+/g, '');
+            window.location.href = `anydesk:${cleanedId}`;
+            setTimeout(() => {
+                window.location.href = `anydesk://${cleanedId}`;
+            }, 600);
+            
+            // Show success message after delay
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                statusMessage.className = 'status-message status-success';
+                statusMessage.textContent = 'AnyDesk wurde geöffnet. Falls nicht, öffnen Sie AnyDesk manuell und geben Sie die ID ein.';
+                statusMessage.style.display = 'block';
+            }, 1500);
+        }
+
+        // Auto-connect on page load
+        window.addEventListener('load', () => {
+            setTimeout(tryConnect, 500);
+        });
+    </script>
+</body>
+</html>

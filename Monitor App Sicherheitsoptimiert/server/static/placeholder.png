@@ -1,0 +1,7 @@
+<!-- Placeholder SVG für fehlende Screenshots -->
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#e2e8f0"/>
+  <text x="200" y="150" font-family="Arial" font-size="20" fill="#718096" text-anchor="middle">
+    Kein Screenshot verfügbar
+  </text>
+</svg>

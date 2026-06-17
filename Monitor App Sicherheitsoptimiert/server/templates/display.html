@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentagon Monitore - {{ client_id }}</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        #display-container,
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: 0;
+        }
+
+        #display-container {
+            position: relative;
+            background: #000;
+        }
+
+        iframe {
+            position: absolute;
+            inset: 0;
+            display: block;
+            background: #000;
+        }
+
+        .status {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            color: #fff;
+            font: 22px/1.45 Arial, sans-serif;
+            text-align: center;
+            background: #000;
+            z-index: 10;
+        }
+
+        .status strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff6666;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 18px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .emergency-active {
+            background: #500;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="display-container">
+        <div class="status" id="status">
+            <div>
+                <div class="spinner"></div>
+                Verbindung wird hergestellt...
+            </div>
+        </div>
+
+        <iframe id="frame" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        const clientId = {{ client_id|tojson }};
+        const displayToken = {{ display_token|tojson }};
+        const imageExtensions = new Set(["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg"]);
+        const videoExtensions = new Set(["mp4", "mov", "webm", "ogg", "m4v"]);
+        const pdfExtensions = new Set(["pdf"]);
+
+        let socket = null;
+        let currentConfigHash = "";
+        let playlist = [];
+        let playlistIndex = 0;
+        let slideTimer = null;
+        let pollTimer = null;
+        let iframeWarnTimer = null;
+        let hadConnectionError = false;
+        let reloadAfterReconnectStarted = false;
+
+        window.addEventListener("load", () => {
+            connectWebSocket();
+            loadConfig();
+            pollTimer = window.setInterval(loadConfig, 10000);
+        });
+
+        window.addEventListener("online", () => {
+            loadConfig();
+        });
+
+        window.addEventListener("focus", () => {
+            loadConfig();
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) {
+                loadConfig();
+            }
+        });
+
+        function connectWebSocket() {
+            if (!window.io) {
+                return;
+            }
+
+            socket = io({
+                auth: displayToken ? { token: displayToken, client_id: clientId, role: "display" } : {}
+            });
+
+            socket.on("connect", () => {
+                socket.emit("register_client", { client_id: clientId, token: displayToken, role: "display" });
+                reloadAfterReconnect();
+            });
+
+            socket.on("config_update", (data) => {
+                if (data.client_id === clientId) {
+                    applyConfig(data.config);
+                }
+            });
+
+            socket.on("disconnect", () => {
+                window.setTimeout(connectWebSocket, 5000);
+            });
+        }
+
+        async function loadConfig() {
+            try {
+                const headers = displayToken ? { "X-Display-Token": displayToken } : {};
+                const response = await fetch(`/api/client/${encodeURIComponent(clientId)}/config`, {
+                    cache: "no-store",
+                    headers
+                });
+                const data = await response.json();
+                if (!data.success) {
+                    showStatus("Keine Anzeige konfiguriert");
+                    return;
+                }
+
+                reloadAfterReconnect();
+
+                const hash = JSON.stringify(data.config);
+                if (hash !== currentConfigHash) {
+                    currentConfigHash = hash;
+                    applyConfig(data.config);
+                } else if (isStatusVisible()) {
+                    applyConfig(data.config);
+                }
+            } catch (error) {
+                hadConnectionError = true;
+                if (hasActiveDisplay()) {
+                    console.warn("Server nicht erreichbar, Anzeige laeuft mit letzter Konfiguration weiter.");
+                    return;
+                }
+                showStatus("Verbindung zum Server nicht moeglich");
+            }
+        }
+
+        function reloadAfterReconnect() {
+            if (!hadConnectionError || reloadAfterReconnectStarted) {
+                return;
+            }
+            if (hasActiveDisplay() && !isStatusVisible()) {
+                hadConnectionError = false;
+                return;
+            }
+            reloadAfterReconnectStarted = true;
+            window.setTimeout(() => {
+                window.location.reload();
+            }, 500);
+        }
+
+        function applyConfig(config) {
+            clearSlideTimer();
+            document.body.classList.toggle("emergency-active", config && config.emergency === true);
+
+            playlist = normalizePlaylist(config);
+            playlistIndex = 0;
+
+            if (!playlist.length) {
+                showStatus("Keine aktive Folie vorhanden");
+                return;
+            }
+
+            renderCurrentSlide();
+        }
+
+        function normalizePlaylist(config) {
+            if (!config) {
+                return [];
+            }
+
+            const rawSlides = Array.isArray(config.slides) ? config.slides
+                : Array.isArray(config.items) ? config.items
+                : Array.isArray(config.playlist) ? config.playlist
+                : [config];
+
+            return rawSlides
+                .filter((slide) => slide && slide.active !== false && slide.enabled !== false)
+                .sort((a, b) => Number(a.order || a.position || 0) - Number(b.order || b.position || 0))
+                .map((slide) => {
+                    const content = slide.content || slide.url || slide.link || slide.media_url || slide.src || "";
+                    const duration = Number(slide.duration ?? slide.refresh_interval ?? config.duration ?? config.refresh_interval ?? 60);
+                    return {
+                        content: String(content).trim(),
+                        duration: Number.isFinite(duration) ? duration : 60,
+                        autoRefresh: slide.auto_refresh !== false && config.auto_refresh !== false
+                    };
+                })
+                .filter((slide) => slide.content);
+        }
+
+        function renderCurrentSlide() {
+            clearSlideTimer();
+
+            const slide = playlist[playlistIndex];
+            renderInIframe(slide.content);
+
+            scheduleNext(slide);
+        }
+
+        function getContentType(url) {
+            const cleanUrl = url.split("#")[0].split("?")[0].toLowerCase();
+            const extension = cleanUrl.includes(".") ? cleanUrl.split(".").pop() : "";
+
+            if (imageExtensions.has(extension)) {
+                return "image";
+            }
+            if (videoExtensions.has(extension)) {
+                return "video";
+            }
+            if (pdfExtensions.has(extension)) {
+                return "pdf";
+            }
+            return "website";
+        }
+
+        function renderInIframe(url) {
+            const frame = document.getElementById("frame");
+            const normalizedUrl = normalizeUrl(url);
+            const contentType = getContentType(normalizedUrl);
+
+            frame.removeAttribute("src");
+            frame.removeAttribute("srcdoc");
+
+            if (contentType === "image") {
+                frame.srcdoc = iframeDocument(`
+                    <img src="${escapeAttribute(withCacheBuster(normalizedUrl))}" alt="">
+                `);
+            } else if (contentType === "video") {
+                frame.srcdoc = iframeDocument(`
+                    <video src="${escapeAttribute(normalizedUrl)}" autoplay muted loop playsinline controls></video>
+                `);
+            } else {
+                frame.src = normalizedUrl;
+            }
+
+            hideStatus();
+
+            iframeWarnTimer = window.setTimeout(() => {
+                console.warn("Wenn diese Website leer bleibt, blockiert sie vermutlich die iframe-Einbettung.");
+            }, 4000);
+        }
+
+        function scheduleNext(slide) {
+            if (!slide.autoRefresh) {
+                return;
+            }
+
+            if (slide.duration > 0) {
+                slideTimer = window.setTimeout(() => {
+                    playlistIndex = (playlistIndex + 1) % playlist.length;
+                    renderCurrentSlide();
+                }, slide.duration * 1000);
+                return;
+            }
+
+            slideTimer = window.setInterval(loadConfig, 10000);
+        }
+
+        function normalizeUrl(url) {
+            const raw = String(url || "").trim();
+            if (raw === "about:blank" || raw.startsWith("/") || /^https?:\/\//i.test(raw)) {
+                return raw;
+            }
+            if (/^(data:|blob:|javascript:|file:|vbscript:)/i.test(raw)) {
+                return "about:blank";
+            }
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+                return "about:blank";
+            }
+            return `https://${raw}`;
+        }
+
+        function absoluteUrl(url) {
+            try {
+                return new URL(url, window.location.origin).href;
+            } catch (error) {
+                return url;
+            }
+        }
+
+        function withCacheBuster(url) {
+            if (/^(data:|blob:)/.test(url)) {
+                return url;
+            }
+            return `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
+        }
+
+        function iframeDocument(bodyContent) {
+            return `<!DOCTYPE html>
+<html>
+<head>
+    <base href="${escapeAttribute(window.location.origin)}/">
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        img, video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            border: 0;
+            background: #000;
+        }
+    </style>
+</head>
+<body>${bodyContent}</body>
+</html>`;
+        }
+
+        function hideAll() {
+            window.clearTimeout(iframeWarnTimer);
+            iframeWarnTimer = null;
+
+            const frame = document.getElementById("frame");
+
+            frame.removeAttribute("src");
+            frame.removeAttribute("srcdoc");
+        }
+
+        function clearSlideTimer() {
+            if (slideTimer) {
+                window.clearTimeout(slideTimer);
+                window.clearInterval(slideTimer);
+                slideTimer = null;
+            }
+        }
+
+        function hideStatus() {
+            document.getElementById("status").style.display = "none";
+        }
+
+        function showStatus(message, title) {
+            hideAll();
+            const status = document.getElementById("status");
+            status.innerHTML = title
+                ? `<div><strong>${escapeHtml(title)}</strong>${escapeHtml(message)}</div>`
+                : `<div>${escapeHtml(message)}</div>`;
+            status.style.display = "flex";
+        }
+
+        function isStatusVisible() {
+            return document.getElementById("status").style.display !== "none";
+        }
+
+        function hasActiveDisplay() {
+            const frame = document.getElementById("frame");
+            return Boolean(
+                currentConfigHash
+                && playlist.length
+                && (frame.getAttribute("src") || frame.getAttribute("srcdoc"))
+            );
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, (char) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char]));
+        }
+
+        function escapeAttribute(value) {
+            return escapeHtml(absoluteUrl(value));
+        }
+    </script>
+</body>
+</html>

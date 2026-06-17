@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Pentagon Monitore</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=groups-first-20260503-3">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>Pentagon Monitore</h1>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-label">Online</div>
+                    <div class="stat-value" id="stats-online">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Offline</div>
+                    <div class="stat-value offline" id="stats-offline">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Gesamt</div>
+                    <div class="stat-value" id="stats-total">0</div>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="btn btn-danger emergency-button" onclick="activateEmergency()">
+                    Feueralarm
+                </button>
+                <button class="btn btn-secondary" onclick="showEmergencyModal()">
+                    Alarm einstellen
+                </button>
+                <button class="btn btn-secondary" onclick="deactivateEmergency()">
+                    Alarm beenden
+                </button>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="theme-icon">Dunkel</span>
+                </button>
+                <form action="/logout" method="post" class="logout-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="btn btn-secondary" type="submit">Abmelden</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('groups')">Gruppen</button>
+            <button class="tab-btn" onclick="switchTab('dashboard')">Monitore</button>
+            <button class="tab-btn" onclick="switchTab('media')">Medien</button>
+            <button class="tab-btn" onclick="switchTab('links')">Links</button>
+            <button class="tab-btn" onclick="switchTab('power-options')">
+                Power
+            </button>
+            <button class="tab-btn" onclick="switchTab('activity')">
+                Aktivität
+            </button>
+        </nav>
+
+        <!-- Monitore Tab -->
+        <div id="dashboard" class="tab-content">
+            <div class="section-header">
+                <h2>Verbundene Monitore</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="search-clients" class="search-input" placeholder="Clients durchsuchen..." oninput="filterClients()">
+                </div>
+            </div>
+            
+            <div id="clients-grid" class="clients-grid">
+                <!-- Clients will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Groups Tab -->
+        <div id="groups" class="tab-content active">
+            <div class="section-header">
+                <h2>Gruppen verwalten</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="search-groups" class="search-input" placeholder="Gruppen durchsuchen..." oninput="filterGroups()">
+                    <button class="btn btn-primary" onclick="showCreateGroupModal()">
+                        Neue Gruppe
+                    </button>
+                </div>
+            </div>
+            
+            <div id="groups-list" class="groups-list">
+                <!-- Groups will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Media Library Tab -->
+        <div id="media" class="tab-content">
+            <div class="section-header">
+                <h2>Medien</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="search-media" class="search-input" placeholder="Medien durchsuchen..." oninput="filterMedia()">
+                    <button class="btn btn-primary" onclick="showUploadMediaModal()">
+                        Medien hochladen
+                    </button>
+                </div>
+            </div>
+            
+            <div id="media-grid" class="media-grid">
+                <!-- Media will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Links Library Tab -->
+        <div id="links" class="tab-content">
+            <div class="section-header">
+                <h2>Links</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="search-links" class="search-input" placeholder="Links durchsuchen..." oninput="filterLinks()">
+                    <button class="btn btn-primary" onclick="showAddLinkModal()">
+                        Link hinzufügen
+                    </button>
+                </div>
+            </div>
+            
+            <div id="links-list" class="links-list">
+                <!-- Links will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Power Tab -->
+        <div id="power-options" class="tab-content">
+            <div class="section-header">
+                <h2>Power</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="search-power-groups" class="search-input" placeholder="Gruppen durchsuchen..." oninput="filterPowerGroups()">
+                    <button class="btn btn-primary" onclick="showPowerGroupModal()">Neue Zeitplan-Gruppe</button>
+                </div>
+            </div>
+
+            <div id="power-groups-list" class="groups-list">
+                <!-- Power groups will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Activity Tab -->
+        <div id="activity" class="tab-content">
+            <div class="section-header">
+                <h2>Aktivitäts-Timeline</h2>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <input type="text" id="search-activity" class="search-input" placeholder="Aktivität durchsuchen..." oninput="filterActivity()">
+                    <select id="activity-type-filter" class="form-input" style="min-width: 200px;" onchange="filterActivity()">
+                        <option value="">Alle Typen</option>
+                        <option value="client_registered">Monitor verbunden</option>
+                        <option value="client_online">Monitor online</option>
+                        <option value="client_offline">Monitor offline</option>
+                        <option value="heartbeat_unreachable">Monitor nicht erreichbar</option>
+                        <option value="config_changed">Anzeige geändert</option>
+                        <option value="display_fullscreen_requested">Vollbild geöffnet</option>
+                        <option value="power_restart_requested">Neustart gesendet</option>
+                        <option value="power_hibernate_requested">Ruhezustand gesendet</option>
+                        <option value="power_wake_requested">Einschalten gesendet</option>
+                        <option value="emergency_activated">Alarm aktiviert</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadActivity()">
+                        Neu laden
+                    </button>
+                </div>
+            </div>
+            
+            <div id="activity-timeline" class="activity-timeline">
+                <!-- Activity will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()"></div>
+
+    <!-- Screenshot Modal -->
+    <div id="screenshot-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="screenshot-title">Screenshot</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <img id="screenshot-image" src="" alt="Screenshot">
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Feueralarm-Anzeige einstellen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">Medien</label>
+                    <select id="emergency-media-select" class="form-input" onchange="previewEmergencyMedia()">
+                        <option value="">-- Medien auswählen --</option>
+                    </select>
+                    <div id="emergency-media-preview" class="media-preview"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-primary" onclick="saveEmergencySettings()">Speichern</button>
+                    <button class="btn btn-danger" onclick="activateEmergency()">Feueralarm starten</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Config Modal -->
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="config-title">Monitor einstellen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Benutzerdefinierter Name (optional)</label>
+                    <input type="text" id="config-custom-name" class="form-input" placeholder="z.B. Monitor Empfang">
+                </div>
+
+                <div class="form-group">
+                    <label>Standort / Untertitel (optional)</label>
+                    <input type="text" id="config-subtitle" class="form-input" placeholder="z.B. 1. Stock, Raum 101">
+                </div>
+
+                <div class="form-group">
+                    <label>AnyDesk ID</label>
+                    <input type="text" id="config-anydesk" class="form-input" placeholder="123456789">
+                </div>
+
+                <div class="form-group">
+                    <label>Anzeigetyp</label>
+                    <select id="config-type" class="form-input" onchange="updateConfigType()">
+                        <option value="url">URL</option>
+                        <option value="media">Medien</option>
+                    </select>
+                </div>
+
+                <div id="config-url-section" class="form-group">
+                    <label>URL / Link aus Bibliothek</label>
+                    <select id="config-link-select" class="form-input" onchange="selectLink()">
+                        <option value="">-- Link auswählen --</option>
+                    </select>
+                    <label>Oder neue URL eingeben</label>
+                    <input type="url" id="config-url" class="form-input" placeholder="https://example.com">
+                </div>
+
+                <div id="config-media-section" class="form-group" style="display: none;">
+                    <label>Medien aus Bibliothek</label>
+                    <select id="config-media-select" class="form-input" onchange="selectMedia()">
+                        <option value="">-- Medien auswählen --</option>
+                    </select>
+                    <div id="media-preview" class="media-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Aktualisierungsintervall (Sekunden)</label>
+                    <input type="number" id="config-refresh" class="form-input" value="60" min="10">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="config-auto-refresh" checked style="width: 20px; height: 20px;">
+                        <span>Automatische Aktualisierung aktivieren</span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="display-url-section">
+                    <label>Anzeige-URL für Client</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" id="display-url-show" class="form-input" readonly style="font-family: monospace; background: var(--bg-tertiary);">
+                        <button class="btn btn-secondary" onclick="copyDisplayURL()" title="URL kopieren">
+                            Kopieren
+                        </button>
+                        <button class="btn btn-primary" onclick="openDisplayURL()" title="Anzeige öffnen">
+                            Öffnen
+                        </button>
+                    </div>
+                    <small style="color: var(--text-muted);">Diese URL im Browser des Clients öffnen, um Inhalte anzuzeigen</small>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-primary" onclick="saveClientConfig()">Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Power Schedule Modal -->
+    <div id="power-schedule-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="power-schedule-title">Zeitplan</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="power-schedule-enabled" checked style="width: 20px; height: 20px;">
+                        <span>Zeitplan aktivieren</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Ausschalten/Ruhezustand um</label>
+                    <input type="time" id="power-hibernate-time" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>Automatisch einschalten um</label>
+                    <input type="time" id="power-wake-time" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>Neu starten um</label>
+                    <input type="time" id="power-restart-time" class="form-input">
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-danger" onclick="deletePowerSchedule()">Zeitplan löschen</button>
+                    <button class="btn btn-primary" onclick="savePowerSchedule()">Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="create-group-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Neue Gruppe erstellen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Gruppenname</label>
+                    <input type="text" id="group-name" class="form-input" placeholder="Meine Gruppe">
+                </div>
+
+                <div class="form-group">
+                    <label>Clients auswählen</label>
+                    <div id="group-clients-list" class="checkbox-list">
+                        <!-- Clients will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Anzeigetyp</label>
+                    <select id="group-config-type" class="form-input" onchange="updateGroupConfigType()">
+                        <option value="url">URL</option>
+                        <option value="media">Medien</option>
+                    </select>
+                </div>
+
+                <div id="group-url-section" class="form-group">
+                    <label>Link aus Bibliothek</label>
+                    <select id="group-link-select" class="form-input" onchange="selectGroupLink()">
+                        <option value="">-- Link auswählen --</option>
+                    </select>
+                    <label>Oder neue URL eingeben</label>
+                    <input type="url" id="group-url" class="form-input" placeholder="https://example.com">
+                </div>
+
+                <div id="group-media-section" class="form-group" style="display: none;">
+                    <label>Medien aus Bibliothek</label>
+                    <select id="group-media-select" class="form-input">
+                        <option value="">-- Medien auswählen --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Aktualisierungsintervall (Sekunden)</label>
+                    <input type="number" id="group-refresh" class="form-input" value="60" min="10">
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="group-auto-refresh" checked style="width: 20px; height: 20px;">
+                        <span>Automatische Aktualisierung aktivieren</span>
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-primary" onclick="createGroup()">Erstellen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Power Group Modal -->
+    <div id="power-group-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="power-group-title">Zeitplan-Gruppe erstellen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="power-group-name" class="form-input" placeholder="z.B. Klassenraeume morgens">
+                </div>
+
+                <div class="form-group">
+                    <label>Clients auswählen</label>
+                    <div id="power-group-clients-list" class="checkbox-list">
+                        <!-- Clients will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="power-group-enabled" checked style="width: 20px; height: 20px;">
+                        <span>Zeitplan aktivieren</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Wochentage</label>
+                    <div id="power-group-days" class="checkbox-list weekday-list">
+                        <div class="checkbox-item"><input type="checkbox" value="0" id="power-schedule-day-0"><label for="power-schedule-day-0">Montag</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="1" id="power-schedule-day-1"><label for="power-schedule-day-1">Dienstag</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="2" id="power-schedule-day-2"><label for="power-schedule-day-2">Mittwoch</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="3" id="power-schedule-day-3"><label for="power-schedule-day-3">Donnerstag</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="4" id="power-schedule-day-4"><label for="power-schedule-day-4">Freitag</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="5" id="power-schedule-day-5"><label for="power-schedule-day-5">Samstag</label></div>
+                        <div class="checkbox-item"><input type="checkbox" value="6" id="power-schedule-day-6"><label for="power-schedule-day-6">Sonntag</label></div>
+                    </div>
+                    <small style="color: var(--text-muted);">Wenn kein Tag ausgewählt ist, läuft der Zeitplan jeden Tag.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Ausschalten/Ruhezustand um</label>
+                    <input type="time" id="power-group-hibernate-time" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>Neu starten um</label>
+                    <input type="time" id="power-group-restart-time" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label>Automatisch einschalten um</label>
+                    <input type="time" id="power-group-wake-time" class="form-input">
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-primary" id="power-group-save-button" onclick="savePowerGroup()">Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Media Modal -->
+    <div id="upload-media-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Medien hochladen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-zone" onclick="document.getElementById('media-file-input').click()">
+                    <input type="file" id="media-file-input" style="display: none;" 
+                           accept="image/*,video/*,.pdf" onchange="handleMediaUpload(this)">
+                    <div class="upload-icon">Datei</div>
+                    <p>Datei auswählen oder hierher ziehen</p>
+                    <small>Bilder, Videos oder PDFs</small>
+                </div>
+                <div id="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="upload-progress-bar" class="progress-fill"></div>
+                    </div>
+                    <p id="upload-status">Hochladen...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Link Modal -->
+    <div id="add-link-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Link hinzufügen</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name / Beschreibung</label>
+                    <input type="text" id="link-name" class="form-input" placeholder="Google">
+                </div>
+                <div class="form-group">
+                    <label>URL</label>
+                    <input type="url" id="link-url" class="form-input" placeholder="https://google.com">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                    <button class="btn btn-primary" onclick="addLink()">Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Copyright -->
+    <footer style="text-align: center; padding: 20px; color: var(--text-secondary); font-size: 14px; border-top: 1px solid var(--border-color); margin-top: 40px;">
+        © 2026 Christian Meister. Alle Rechte vorbehalten.
+    </footer>
+
+    <script src="/static/js/app.js?v=groups-first-20260503-3"></script>
+</body>
+</html>
+
+
+
+

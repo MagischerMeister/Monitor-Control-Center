@@ -1,0 +1,10 @@
+{
+  "FS-Pool-LP63_44B71458": {
+    "client_id": "FS-Pool-LP63_44B71458",
+    "enabled": true,
+    "hibernate_time": "15:22",
+    "wake_time": "15:24",
+    "last_hibernate_run": "2026-04-29",
+    "last_wake_run": "2026-04-29"
+  }
+}
